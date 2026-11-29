@@ -49,11 +49,11 @@ Use this skill when work needs a second working copy in a jj repository:
 - make a freshly created file visible to `nix flake`
 - reclaim space with `jj util gc` instead of `git gc --prune=now`
 
-#### Setup Note
+#### Status
 
-These skills assume the repository is already managed by jj. For an existing Git
-repository, initialize jj once with `jj git init`; this is a one-time setup step,
-not part of the normal agent workflow.
+These skills stay available for repositories that are already managed by jj.
+Agents should not introduce jj into a git repository; every repository an agent
+touches uses plain git.
 
 ### Nix
 
@@ -125,13 +125,9 @@ Use this skill before acting on a complex or ambiguous human instruction:
 
 ## Recommended Use
 
-- Use `jj-atomic-workflow` for change-boundary decisions, current `@`
-  questions, and done-state behavior.
-- Use `jj-local-help` for command syntax, flags, keyword topics, concepts, and
-  installed-version behavior.
-- Use `jj-workspaces` when more than one process will touch the repository, or when
-  cleaning up workspaces left by earlier work.
-- Use both when a workflow decision depends on exact command semantics.
+- Use plain `git` for version control: inspect with `git status` and `git diff`
+  before editing, keep one coherent intent per commit, and use
+  `--force-with-lease` for any rewrite of a published branch.
 - Use `nix-temporary-tools` when a command is needed for one task; it keeps
   one-off tools out of the system config.
 - Use `nixos-system-model` before changing a NixOS machine, so traditional
@@ -144,11 +140,10 @@ Use this skill before acting on a complex or ambiguous human instruction:
 
 ## Recommended AGENTS.md Guidance
 
-To guide agents toward the jj skills, repository `AGENTS.md` files can include a
-short note such as:
+For version control, a repository `AGENTS.md` needs one line:
 
 ```markdown
-When working in this jj repository, use the `jj-atomic-workflow` skill for change-boundary decisions and the `jj-local-help` skill for command syntax, flags, installed-version behavior, and safe handling of concurrent/stale/reconciled repo state; only parallelize read-only `jj` commands, treat all other `jj` commands as serial, and refresh repo state after stale/concurrent/reconcile/divergent output.
+Use plain git. Make one coherent commit per intent, put the rationale in the body, and use `--force-with-lease` when rewriting a branch you have already pushed.
 ```
 
 For NixOS repositories, point agents at `nixos-system-model` before they

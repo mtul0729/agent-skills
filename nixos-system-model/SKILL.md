@@ -100,9 +100,8 @@ nix-locate --at-root --whole-name --type x /bin/<command>
 - Home Manager options are a separate tree; integrated options appear under
   `home-manager.users.<user>` and work with `nixos-option -F ...`.
 - A flake copies only tracked files from a git-backed tree. If a new module
-  seems invisible, check that the file is tracked/staged; in jj, run
-  `jj status` to snapshot it, and `git add <path>` if the tool reads the git
-  index.
+  seems invisible, check `git status` and stage it with `git add <path>` before
+  re-evaluating.
 - `nix search nixpkgs` follows the registry, which may not be this flake's
   pinned nixpkgs. For a forked or pinned package set, inspect the flake's
   `legacyPackages` / `packages` outputs with `nix repl` instead.

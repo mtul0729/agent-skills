@@ -80,7 +80,8 @@ exists and what it means:
 
 ## Version Control Workflow
 
-- Use the `jj-atomic-workflow` skill for change-boundary decisions and `jj-local-help` for
-  command syntax, flags, and installed-version behavior. Only parallelize read-only `jj`
-  commands; treat all other `jj` commands as serial, and refresh repo state after
-  stale/concurrent/reconcile/divergent output.
+- Use plain `git`. Inspect with `git status` and `git diff` before committing, keep
+  one coherent intent per commit, and never rewrite a pushed branch without
+  `--force-with-lease`.
+- Do not initialize or drive a repository with jj. The `jj-*` skills are kept for
+  repositories already managed that way; they are not the default workflow.
