@@ -110,6 +110,19 @@ Use this skill while designing a system whose parts must evolve together:
 - recognize the patterns: producer/consumer, one rule in two implementations,
   chained invariants, one fact in several documents, serialized state formats
 
+### Agent collaboration
+
+#### `instruction-triage`
+
+Use this skill before acting on a complex or ambiguous human instruction:
+
+- split the message into goal, hard constraint, proposed means, and status claim
+- verify status claims in the environment instead of accepting them
+- never use tool evidence to overrule a value preference
+- act at the cheapest reversible layer; confirm only irreversible or expensive steps
+- treat review feedback by what it changes: behaviour, form, or design
+- restate the goal and the verified fact in one line before editing
+
 ## Recommended Use
 
 - Use `jj-atomic-workflow` for change-boundary decisions, current `@`
@@ -126,6 +139,8 @@ Use this skill while designing a system whose parts must evolve together:
 - Use `nix-package-lookup` for command-not-found and package-provision questions.
 - Use `sync-debt` when a change spans schema, code, prompts, or docs, so silent
   drift becomes a check instead of a review habit.
+- Use `instruction-triage` before a complex or high-cost request, when the
+  user's premise may be stale, or when review feedback is ambiguous.
 
 ## Recommended AGENTS.md Guidance
 

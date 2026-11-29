@@ -11,6 +11,7 @@ Source of truth for personal agent skills. Skills only — no application code.
 - `nixos-system-model/` — how NixOS differs from a conventional Linux system, and how to make changes survive a rebuild
 - `nix-package-lookup/` — find the Nix package behind a missing command/library/file, and run it temporarily
 - `sync-debt/` — keep a shrinking ledger of couplings that fail silently, and turn each entry into an automated check
+- `instruction-triage/` — read a human instruction as evidence: split goal, constraints, means and status claims, verify the claims, and leave values to the human
 
 Grouping is by topic, not by agent: a skill lives here because it belongs to a subject
 area (jujutsu, nix), never because it targets a particular client.
