@@ -123,6 +123,20 @@ Use this skill before acting on a complex or ambiguous human instruction:
 - treat review feedback by what it changes: behaviour, form, or design
 - restate the goal and the verified fact in one line before editing
 
+### Planning
+
+#### `plan-backed-goal`
+
+Use this skill when a long intention needs to become a goal and a plan:
+
+- elicit the owner-only decisions and the evidence before writing a goal
+- write a plan that is a decision set, not a step list
+- point the goal at the plan instead of narrowing it to a phase
+- expose hard, contract, product, evidence, and scope boundaries on task cards
+- pre-authorize small rulings and name the stops that need the owner
+- run task cards with fresh evidence, a deviation ledger, and a revision protocol
+- keep the working set bounded so long plans do not collapse into context thrash
+
 ## Recommended Use
 
 - Use plain `git` for version control: inspect with `git status` and `git diff`
@@ -137,6 +151,8 @@ Use this skill before acting on a complex or ambiguous human instruction:
   drift becomes a check instead of a review habit.
 - Use `instruction-triage` before a complex or high-cost request, when the
   user's premise may be stale, or when review feedback is ambiguous.
+- Use `plan-backed-goal` before setting a goal for multi-phase work, or when a
+  long plan starts drifting, stalling, or losing its decisions.
 
 ## Recommended AGENTS.md Guidance
 
