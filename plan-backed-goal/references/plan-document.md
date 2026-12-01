@@ -144,6 +144,11 @@ Changing the plan is a versioned act. Editing the terminal state or a boundary
 in place destroys the audit trail and lets the executor's convenience look like
 the owner's decision.
 
+A boundary amendment is a revision, not a note. The row must name the exact
+exception and what remains forbidden; "relaxed the API boundary" is not
+reviewable. If the goal restates the boundary, update the goal in the same
+amendment.
+
 ## Before handing the plan over
 
 - the goal text fits in one paragraph and points at this document

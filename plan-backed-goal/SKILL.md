@@ -94,6 +94,9 @@ Rules for the goal:
   plan.
 - It says what the agent may decide and what it may not.
 - It says how to stop, not only what to do.
+- Keep boundaries in the plan, not in the goal. Boundaries change; a goal that
+  embeds "do not touch the public API" becomes stale the moment the owner
+  approves one exception. A plan-backed goal only needs the plan amended.
 
 If the owner asks for a slice goal, write it, but first check whether the plan
 already fixes the decisions that slice would otherwise force. If not, say what
@@ -129,6 +132,10 @@ improvise silently. When execution contradicts it:
 4. If it is inside pre-authorization, decide, record a ruling, continue.
 5. At a phase boundary, fold repeated rulings into the plan or into an
    executable check, so the plan gets shorter.
+
+A boundary change is an amendment, not a general relaxation. Record the exact
+exception, what remains frozen, and when it expires. Approval of one function
+is not approval of the whole interface.
 
 An old plan whose assumptions no longer hold is a liability. Re-validate
 assumptions at phase boundaries, not continuously.

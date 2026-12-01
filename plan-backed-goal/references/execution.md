@@ -82,6 +82,31 @@ continue.
 3. Re-version the plan and record the approval.
 4. Update the ledger and any task cards the change invalidates.
 
+### Boundary amendments
+
+A boundary that stops work is doing its job. The owner may still decide it is
+too strict for the current slice. That is an amendment, not a general
+relaxation.
+
+Record four things:
+
+- the old boundary, as written, and the evidence that it was hit
+- the exact exception: what is allowed, in which interface, for which phase
+- what remains frozen: schema, existing signatures, behaviour, other modules
+- the expiry: the event that removes the exception
+
+Example: a migration plan froze a shared library's public API. A read-only
+status endpoint needed two aggregate queries the library did not expose. The
+agent stopped and offered options. The owner allowed exactly two new read-only
+functions for that phase; the schema and every existing signature stayed
+frozen. That scope belongs in the plan and the ledger. "The API boundary was
+relaxed" does not: the next session would not know where the new permission
+ends.
+
+If the goal text restates the boundary, update the goal in the same amendment.
+Otherwise the plan and the goal disagree, and the next executor has to guess
+which one is current.
+
 An agent that edits the plan to match what it already did has inverted the
 authority chain. The plan is allowed to be wrong; it is not allowed to be
 quietly rewritten.
