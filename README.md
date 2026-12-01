@@ -137,6 +137,20 @@ Use this skill when a long intention needs to become a goal and a plan:
 - run task cards with fresh evidence, a deviation ledger, and a revision protocol
 - keep the working set bounded so long plans do not collapse into context thrash
 
+### Source reading
+
+#### `upstream-source`
+
+Use this skill when a question depends on how an installed tool actually behaves:
+
+- resolve the installed version to an upstream commit before reading
+- locate candidate paths with `gh search code`, then verify them at that commit
+- read one file with `gh api` and the raw media type
+- fetch several blobs in one GraphQL query
+- use a blobless sparse clone for cross-file `rg` or control flow
+- cite `owner/repo@commit:path:line`, never `main`
+- treat binary strings as leads, not proof of control flow
+
 ## Recommended Use
 
 - Use plain `git` for version control: inspect with `git status` and `git diff`
@@ -153,6 +167,8 @@ Use this skill when a long intention needs to become a goal and a plan:
   user's premise may be stale, or when review feedback is ambiguous.
 - Use `plan-backed-goal` before setting a goal for multi-phase work, or when a
   long plan starts drifting, stalling, or losing its decisions.
+- Use `upstream-source` before answering from docs or binary strings when the
+  exact installed version matters.
 
 ## Recommended AGENTS.md Guidance
 

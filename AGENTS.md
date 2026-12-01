@@ -13,6 +13,7 @@ Source of truth for personal agent skills. Skills only — no application code.
 - `sync-debt/` — keep a shrinking ledger of couplings that fail silently, and turn each entry into an automated check
 - `instruction-triage/` — read a human instruction as evidence: split goal, constraints, means and status claims, verify the claims, and leave values to the human
 - `plan-backed-goal/` — turn a long intention into a plan-backed goal, expose boundaries and stop predicates, and run the plan without silent drift
+- `upstream-source/` — read an installed tool's upstream source at the version actually running, with a pinned commit and citable lines
 
 Grouping is by topic, not by agent: a skill lives here because it belongs to a subject
 area (jujutsu, nix), never because it targets a particular client.
