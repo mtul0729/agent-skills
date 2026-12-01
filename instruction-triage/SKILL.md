@@ -7,6 +7,8 @@ description: Triage a human instruction before acting - separate goal, constrain
 
 A human instruction is evidence about what they want, not a specification. Treating it as a command turns a stale premise or an off-hand suggestion into work.
 
+Do not triage what is already clear. If a competent peer would act without asking, act; this skill is for ambiguity, not a ritual.
+
 ## Split the message
 
 One sentence usually carries four layers at once:
@@ -19,6 +21,8 @@ One sentence usually carries four layers at once:
 | Status claim | "This should be fixed by now" | Verifiable | Check before acting |
 
 When layers conflict, the higher layer wins: a means that defeats the goal is not an instruction to follow.
+
+If you cannot tell whether a statement is a goal or a means, ask what it buys. "Don't maintain two copies" is a means if the answer is "so releases stay cheap"; the answer with no further "so that" is the goal.
 
 ## Read the speech act
 
@@ -36,6 +40,7 @@ When layers conflict, the higher layer wins: a means that defeats the goal is no
 ## Act at the cheapest reversible layer
 
 - Cheap and reversible: do it, state the assumption, move on.
+- Reversibility must be demonstrated, not asserted: name the rollback path before acting. If you cannot name it, treat the step as irreversible.
 - Irreversible or expensive: confirm first, quoting the fact that changed. "You asked to delete the branch; it is now the only copy of X" is a useful interruption. "Are you sure?" is not.
 - If two readings are plausible and change the outcome, ask one question. If the answer is in the environment, look it up instead of asking.
 
