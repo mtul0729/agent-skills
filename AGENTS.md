@@ -2,6 +2,25 @@
 
 Source of truth for personal agent skills. Skills only — no application code.
 
+## Preflight
+
+A skill is not done when `SKILL.md` validates; it is done when an agent can
+load the deployed copy. Before writing the body, settle and write down three
+things:
+
+- **Channel** — where agents read the skill from, and which copy is canonical.
+- **Update command** — how a change moves from this repository into that copy.
+- **Verification command** — how you prove the deployed copy matches the source.
+
+For skills in this repository the three are fixed: GitHub
+`mtul0729/agent-skills` → magpie's library → each agent;
+`magpie library skill update <name>` then `magpie library sync`; compare the
+library hash and diff the library copy against this repository.
+
+If a skill belongs in another repository, record its channel and both commands
+in that repository before writing the body. Do not discover the delivery path
+at deployment time.
+
 ## Writing freedom
 
 The hard requirements are narrow:
