@@ -99,8 +99,7 @@ Prefer declarative and idempotent:
 
 Privilege and safety:
 
-- Follow the host's privilege policy; prefer `run0` where available, otherwise
-  `sudo`, and consolidate privileged commands into one call.
+- Consolidate privileged commands into one call.
 - Dry-run first: `nixos-rebuild dry-build`, the package manager's `--dry-run`,
   or an explicit diff.
 - Before a bulk or production change, establish and test the rollback path on
