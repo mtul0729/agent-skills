@@ -57,6 +57,21 @@ touches uses plain git.
 
 ### Nix
 
+#### `nix-flake-env`
+
+Use this skill when the user explicitly wants a Nix flake to define a
+project's reproducible development environment:
+
+- decide whether a flake is the right tool, or whether `nix shell`/`nix run`
+  is enough
+- shape `devShells`, `packages`, `apps`, `checks`, and `formatter` without
+  adding unused outputs
+- pin `nixpkgs`, commit `flake.lock`, and keep inputs minimal
+- write an idempotent `shellHook` and integrate with direnv and CI
+- validate with `nix flake show`, `nix flake check`, and the project's real
+  commands
+- migrate a `shell.nix` or ad-hoc setup to `devShells`
+
 #### `nix-temporary-tools`
 
 Use this skill when a command, tool, or app is needed for one task:
@@ -175,6 +190,11 @@ Use this skill when a question depends on how an installed tool actually behaves
 - Use `nixos-system-model` before changing a NixOS machine, so traditional
   Linux reflexes are translated into options and a rebuild.
 - Use `nix-package-lookup` for command-not-found and package-provision questions.
+- Use `nix-flake-env` when a project should get a reproducible `devShell` from
+  a Nix flake, rather than installing its tools globally.
+- Use `toolchain-check` when provisioning a new machine or auditing
+  system-level tools, so the baseline, scope, rollback, and verification are
+  explicit.
 - Use `sync-debt` when a change spans schema, code, prompts, or docs, so silent
   drift becomes a check instead of a review habit.
 - Use `instruction-triage` before a complex or high-cost request, when the

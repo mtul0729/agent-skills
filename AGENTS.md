@@ -26,6 +26,7 @@ describes, not whether it matches a house style.
 - `nix-temporary-tools/` — run a command or app for one task without installing it, and decide when to persist it
 - `nixos-system-model/` — how NixOS differs from a conventional Linux system, and how to make changes survive a rebuild
 - `nix-package-lookup/` — find the Nix package behind a missing command/library/file, and run it temporarily
+- `nix-flake-env/` — author a project-level reproducible development environment with a Nix flake, devShells, pins, and validation
 - `sync-debt/` — keep a shrinking ledger of couplings that fail silently, and turn each entry into an automated check
 - `instruction-triage/` — read a human instruction as evidence: split goal, constraints, means and status claims, verify the claims, and leave values to the human
 - `plan-backed-goal/` — turn a long intention into a plan-backed goal, expose boundaries and stop predicates, and run the plan without silent drift

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nix Flake Environment"
+  short_description: "Author reproducible project dev environments with flakes"
+  default_prompt: "Use $nix-flake-env to design or update this project's flake.nix, devShells, pins, and validation."
