@@ -1,4 +1,4 @@
 interface:
   display_name: "Toolchain Check"
-  short_description: "Audit whether named tools resolve and run"
-  default_prompt: "Use $toolchain-check to check whether the tools this task needs resolve on PATH and run, and report the gaps without installing or reconfiguring anything."
+  short_description: "Audit the agent's habitual toolchain"
+  default_prompt: "Use $toolchain-check to inventory the tools this agent actually reaches for, including how it invokes them and what it falls back to, then check whether they resolve and run and report gaps without installing anything."

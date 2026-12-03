@@ -111,17 +111,19 @@ which Nix package provides it:
 - decide when a tool should move into NixOS or Home Manager configuration instead
 - avoid `nix-channel --update` workflows on this flakes + `nix-index-database` system
 
-### Tool availability
+### Agent toolchain
 
 #### `toolchain-check`
 
-Use this skill when checking whether the tools a task needs are available in
-the current environment:
+Use this skill before starting in a new environment or on a new project:
 
-- start from the list the user, task, or project names
-- resolve each command on `PATH` and run a version check
-- classify missing, broken, timeout, shell-only, and wrong-version tools
-- report path, version, and the exact failing command
+- inventory the tools the agent actually reaches for, how it invokes them,
+  and the fallback
+- check each command on `PATH` and run a version check
+- classify missing, broken, timeout, shell-only, unfamiliar, and
+  wrong-version tools
+- report the workflow, invocation, fallback, path, version, and exact failing
+  command
 - do not install, configure, or recommend packages
 
 ### System design
@@ -191,8 +193,8 @@ Use this skill when a question depends on how an installed tool actually behaves
 - Use `nix-package-lookup` for command-not-found and package-provision questions.
 - Use `nix-flake-env` when a project should get a reproducible `devShell` from
   a Nix flake, rather than installing its tools globally.
-- Use `toolchain-check` when checking whether the tools a task needs resolve
-  and run, so availability gaps are explicit before the task starts.
+- Use `toolchain-check` before starting in a new environment, so the agent's
+  habitual tools are available instead of silently falling back to weaker ones.
 - Use `sync-debt` when a change spans schema, code, prompts, or docs, so silent
   drift becomes a check instead of a review habit.
 - Use `instruction-triage` before a complex or high-cost request, when the

@@ -13,7 +13,8 @@ The hard requirements are narrow:
 Everything else is a design choice: length, headings, whether the body is steps
 or reference, whether to add `references/`, `scripts/`, or `agents/`, and
 whether to use a script at all. Existing skills are examples, not templates;
-copy a shape only when it serves the task.
+copy a shape only when it serves the task. A single short `SKILL.md` is a
+complete skill; no skill needs to resemble an existing one.
 
 The bar is whether the skill changes an agent's behavior on the task it
 describes, not whether it matches a house style.
@@ -31,7 +32,7 @@ describes, not whether it matches a house style.
 - `instruction-triage/` — read a human instruction as evidence: split goal, constraints, means and status claims, verify the claims, and leave values to the human
 - `plan-backed-goal/` — turn a long intention into a plan-backed goal, expose boundaries and stop predicates, and run the plan without silent drift
 - `upstream-source/` — read an installed tool's upstream source at the version actually running, with a pinned commit and citable lines
-- `toolchain-check/` — audit whether a named set of tools resolves and runs, and report gaps, without installing or reconfiguring
+- `toolchain-check/` — inventory the agent's habitual tools and check whether they resolve and run, so new projects do not silently fall back to weaker tools
 
 Grouping is by topic, not by agent: a skill lives here because it belongs to a subject
 area (jujutsu, nix), never because it targets a particular client.
