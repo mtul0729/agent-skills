@@ -2,6 +2,22 @@
 
 Source of truth for personal agent skills. Skills only — no application code.
 
+## Writing freedom
+
+The hard requirements are narrow:
+
+- a directory named after the skill, containing `SKILL.md`;
+- valid `name` and `description` front matter;
+- English prose in the artifact.
+
+Everything else is a design choice: length, headings, whether the body is steps
+or reference, whether to add `references/`, `scripts/`, or `agents/`, and
+whether to use a script at all. Existing skills are examples, not templates;
+copy a shape only when it serves the task.
+
+The bar is whether the skill changes an agent's behavior on the task it
+describes, not whether it matches a house style.
+
 ## Layout
 
 - `jj-atomic-workflow/` — change-boundary decisions while working in a jj-backed repo
