@@ -55,7 +55,35 @@ Conversation with the user stays Chinese, the artifacts do not.
 - Edit skills here. This repository is the only place they are authored.
 - Never edit deployed copies directly: `~/.agents/skills/`, `~/.config/magpie/library/skills/`,
   `~/.workbuddy/skills/`, `~/.codex/skills/`. Those are user-managed installs and are
-  overwritten on the next sync. Change the source here, then let the user re-sync.
+  overwritten on the next sync.
+
+## Publishing a skill change
+
+The data flow is: this repository → GitHub → magpie's library → each agent.
+`magpie library sync` only performs the last hop; it does not fetch GitHub or
+refresh the library copy.
+
+After committing and pushing a skill change:
+
+```bash
+magpie library skill update <name>   # fetch the pushed revision into the library
+magpie library sync                  # write the library copy into the agents
+```
+
+With `autoUpdateSkills` enabled, the update may already have happened after the
+push; `skill update` is still the deterministic step. Verify before reporting
+success:
+
+```bash
+jq '.skills[] | select(.name=="<name>") | {hash, commit}' ~/.config/magpie/library.json
+readlink -f ~/.codex/skills/<name>
+diff -r <repo>/<name> ~/.config/magpie/library/skills/<name>
+```
+
+If only the library copy was edited by hand, `sync` is enough. If the source
+repository changed, `skill update` is required. Do not report a change as
+deployed until the library copy matches the repository and the agent path
+resolves to it.
 
 ## Cross-agent compatibility
 
