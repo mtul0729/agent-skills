@@ -1,111 +1,77 @@
 ---
 name: toolchain-check
-description: "Use when auditing system-level tools on a new machine, rebuilt host, or unfamiliar environment: read the declared baseline, compare it with what is actually installed, classify missing, wrong-version, broken, and unmanaged tools, and report the gaps. Not for installing, configuring, or resolving task-level tool needs."
+description: "Use when checking whether the tools a task needs are available in the current environment: resolve each command on PATH, verify it runs, compare versions when a constraint is given, and report missing, broken, or unverified tools. Not for installing, configuring, or deciding where a tool should be declared."
 ---
 
 # Toolchain Check
 
-Audit the system against an explicit tool baseline and report the difference.
-This skill reads and checks; it does not install, edit configuration, or choose
-a provisioning mechanism.
+Check whether the tools the task needs are available and runnable. This skill
+inspects the current environment; it does not install or configure anything.
 
-## 1. Separate the scopes
+## 1. Get the list
 
-- **System** — available to all users and services; declared in the system
-  configuration.
-- **User** — interactive convenience for one account; declared in a user
-  configuration.
-- **Project** — build, test, or runtime dependency of one repository; devShell,
-  container, virtualenv, or temporary tool.
+The list comes from the user, the task, a repository instruction, or a project
+manifest. If no list is given, derive it from the commands the task will run
+and state where each entry came from.
 
-A tool needed by only one project is not a system tool. Report it as project
-scope; do not treat it as a system gap.
+A general baseline is fine when it is explicit. The failure mode is an implicit
+list from the agent's habits, with no owner and no reason.
 
-## 2. Find the declared baseline
+## 2. Resolve and run
 
-- **NixOS** — `environment.systemPackages` in the flake, plus the declared
-  user-package mechanism if present: Home Manager `home.packages` or
-  `users.users.<name>.packages`.
-- **Conventional Linux** — the provisioning manifest, meta-package,
-  Ansible/Puppet role, or package list.
-- **macOS** — `Brewfile` or equivalent.
-- **Container image** — the `Dockerfile` or devcontainer package list.
+For each name:
 
-If no baseline is declared, report that; do not invent one.
+- `command -v <tool>` — does it resolve, and to what path?
+- `type -a <tool>` — also catches aliases, functions, and shell builtins.
+- `readlink -f <path>` — resolve symlinks when the path matters.
+- `<tool> --version` — does it run, and what version does it report?
 
-## 3. Give every entry provenance
+Prefer `command -v` over `which`; it is POSIX and sees shell builtins. Use a
+timeout for version checks; a hanging tool is not an available tool.
 
-Each entry needs:
-
-- **Why** — the service, script, operator workflow, or compatibility
-  requirement that needs it.
-- **Scope** — system or user.
-- **Verification** — the command that proves it works, not just that the name
-  resolves.
-- **Version constraint**, if any.
-- **Package name per platform**, when it differs.
-
-A universal list is a valid starting point. The failure mode is an implicit
-list from the agent's habits, with no owner and no reason. `rg`, `sed`, `jq`,
-and similar tools enter the baseline only when a workflow, script, or project
-instruction names them.
-
-## 4. Diff declared against actual
-
-For each entry:
-
-- resolve the package name for this platform;
-- check installed state and version;
-- run the verification command;
-- classify:
-
-| Status | Meaning |
-|---|---|
-| `ok` | installed, runs, meets the constraint |
-| `missing` | not installed |
-| `wrong-version` | installed but violates a pin |
-| `broken` | installed but fails to run |
-| `unmanaged` | installed but not declared; report it, do not remove it |
-| `not-applicable` | platform-specific and not expected here |
-| `unverified` | no safe non-interactive check; state what would verify it |
-
-If the baseline includes a service, check the unit and the intended port as
-part of verification.
-
-## 5. Report
-
-Present:
-
-1. System facts: OS, package manager, config path, current generation or
-   package-manager state.
-2. The diff table: tool, scope, declared by, installed, status, verification.
-3. Findings: missing, wrong-version, broken, unmanaged, unverified.
-4. What was not checked, and why.
-5. Project-scope tools that were left out.
-
-Do not include install commands, config edits, or a provisioning plan. The
-report is the deliverable; acting on it belongs to the system owner.
-
-## Evidence rules
-
-- The baseline needs an owner and a reason per entry; "standard tools" is not a
-  reason.
-- Prefer the declared config over the running system, and the running system
-  over assumptions.
-- Distinguish "not installed" from "installed but not declared", and "missing
-  tool" from "missing permission, credential, service, or network".
-- Keep the report proportional to the question.
-
-## Script
-
-`scripts/probe.sh` checks a list of tool names and prints resolution, path, and
-version. It supplies the actual-state column of the diff; it does not decide
-requirements, scope, or verification.
+`scripts/probe.sh` does this in batch:
 
 ```bash
 printf '%s\n' rg jq just | scripts/probe.sh
 scripts/probe.sh --markdown tools.txt
 ```
 
-See `references/platforms.md` for how to read the declared baseline and
-installed state on each platform.
+It reports `ok`, `no-version`, `missing`, `broken`, `timeout`, and
+`shell-only`. It does not decide requirements or version constraints.
+
+## 3. Classify
+
+| Status | Meaning |
+|---|---|
+| `ok` | resolves and runs |
+| `missing` | no executable found on `PATH` |
+| `broken` | resolves but exits non-zero |
+| `timeout` | does not finish a version check |
+| `no-version` | runs but prints no version |
+| `shell-only` | alias, function, or builtin, not an executable |
+| `wrong-version` | runs but violates a stated constraint |
+| `unverified` | no safe non-interactive check; say what would verify it |
+
+Only mark `wrong-version` when the task states a constraint. Do not guess one.
+
+## 4. Report
+
+Present:
+
+1. The source of the tool list.
+2. A table: tool, status, path, version, evidence.
+3. Missing or broken tools, with the exact command that failed.
+4. What was not checked, and why.
+
+Do not include install commands, package recommendations, or configuration
+changes. The report is the deliverable; acting on it belongs to the owner.
+
+## Evidence rules
+
+- A resolved path is not a working tool; run it.
+- A version string is not a capability; run the command the task needs when it
+  is safe to do so.
+- Report the `PATH` used when a tool is missing; the command may exist outside
+  the current `PATH`.
+- Do not search the whole filesystem for a missing command by default.
+- Do not mutate the environment to make a check pass.
