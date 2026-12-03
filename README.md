@@ -120,8 +120,8 @@ Use this skill before starting in a new environment or on a new project:
 - inventory the tools the agent actually reaches for, how it invokes them,
   and the fallback
 - check each command on `PATH` and run a version check
-- classify missing, broken, timeout, shell-only, unfamiliar, and
-  wrong-version tools
+- classify missing, broken, timeout, shell-only, unfamiliar, unauthenticated,
+  and wrong-version tools
 - report the workflow, invocation, fallback, path, version, and exact failing
   command
 - do not install, configure, or recommend packages

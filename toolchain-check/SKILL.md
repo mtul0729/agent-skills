@@ -32,8 +32,9 @@ Prompts: `rg` over `grep`, `fd` over `find`, `sd` over `sed`, `bat` over
 `cat`, `jq`/`yq` over manual parsing, `delta` over plain `git diff`, `just`
 over ad-hoc shell, `direnv` over manual exports, `uv`/`ruff` over
 `pip`/`venv`, `bun`/`biome` over `npm`/`eslint`, `shellcheck`/`shfmt` over
-none, `nixfmt` over none. These are memory joggers, not requirements. Keep
-the ones you actually use and add the rest.
+none, `nixfmt` over none, `gh` over browser/`curl` for GitHub issues, pull
+requests, and API calls (`glab` for GitLab). These are memory joggers, not
+requirements. Keep the ones you actually use and add the rest.
 
 Also record tools the agent knows are better but avoids because it is unsure
 of the flags, and mark them `unfamiliar`. Exposing that gap is the point; do
@@ -58,6 +59,9 @@ Prefer `command -v` over `which`; it is POSIX and sees shell builtins. Use a
 timeout for version checks; a hanging tool is not an available tool.
 For an `unfamiliar` tool, a bounded `--help` confirms the entry point but does
 not make the agent fluent; report it as unfamiliar anyway.
+For a tool whose workflow needs credentials, `--version` only proves the
+binary exists. Run its non-interactive auth check, such as `gh auth status`,
+and report `unauthenticated` when it fails.
 
 `scripts/probe.sh` does this in batch:
 
@@ -66,8 +70,8 @@ printf '%s\n' rg fd bat jq sd just direnv uv bun | scripts/probe.sh --markdown
 ```
 
 It reports `ok`, `no-version`, `missing`, `broken`, `timeout`, and
-`shell-only`. It cannot detect `unfamiliar`; assign that yourself. It does
-not decide requirements or version constraints.
+`shell-only`. It cannot detect `unfamiliar` or `unauthenticated`; check those
+yourself. It does not decide requirements or version constraints.
 
 The input file may carry the habit as a comment; the script ignores it:
 
@@ -88,6 +92,7 @@ just    # project commands
 | `no-version` | runs but prints no version |
 | `shell-only` | alias, function, or builtin, not an executable |
 | `unfamiliar` | resolves, but the agent cannot state the invocation it would use |
+| `unauthenticated` | resolves and runs, but its required auth check fails |
 | `wrong-version` | runs but violates a stated constraint |
 | `unverified` | no safe non-interactive check; say what would verify it |
 
@@ -115,6 +120,8 @@ Write it so a human can see the silent substitution at a glance.
 - A resolved path is not a working tool; run it.
 - A version string is not a capability; run the command the workflow needs
   when it is safe to do so.
+- An installed CLI is not an authenticated CLI; check credentials when the
+  workflow depends on them.
 - A tool whose invocation the agent cannot write is a gap even when the
   binary is present.
 - Report the `PATH` used when a tool is missing; the command may exist outside
