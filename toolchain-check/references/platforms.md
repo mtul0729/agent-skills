@@ -3,14 +3,18 @@
 Use these after the baseline and scope are clear. The mechanism differs by
 platform; the diff and verification do not.
 
+Commands below are defaults, not repository conventions. When a repository
+documents its own build or switch task, use that instead.
+
 ## NixOS
 
 - Declared system packages: `environment.systemPackages` in the flake.
 - Declared user packages: Home Manager `home.packages`.
-- Build without activating: `nixos-rebuild dry-build --flake ...` or the
-  repository's `just build`.
-- Activate: the repository's `just switch` from the repo root; use
-  `run0 nixos-rebuild ...` only as a fallback.
+- Build without activating: `nixos-rebuild dry-build --flake ...`, or the
+  repository's documented build task when it has one.
+- Activate: use the repository's documented switch task when it has one;
+  otherwise `nixos-rebuild switch --flake .#<host>`. Use the host's privilege
+  mechanism (`run0` where available, otherwise `sudo`).
 - Current generation: `nixos-rebuild list-generations` or
   `readlink -f /run/current-system`.
 - Rollback: `nixos-rebuild switch --rollback` or select a generation at boot.

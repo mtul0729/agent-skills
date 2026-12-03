@@ -89,8 +89,9 @@ running, and whether a reboot or reload is required.
 
 Prefer declarative and idempotent:
 
-- **NixOS** — edit the config, then build and switch. Do not use imperative
-  installs that vanish on the next rebuild.
+- **NixOS** — edit the config, then build and switch through the repository's
+  documented task when it has one. Do not use imperative installs that vanish
+  on the next rebuild.
 - **Conventional Linux** — the provisioning manifest or package manager; honor
   version pins and lockfiles.
 - **User scope** — Home Manager or the user package manager.
@@ -98,7 +99,8 @@ Prefer declarative and idempotent:
 
 Privilege and safety:
 
-- Use `run0`, not `sudo`; consolidate privileged commands into one call.
+- Follow the host's privilege policy; prefer `run0` where available, otherwise
+  `sudo`, and consolidate privileged commands into one call.
 - Dry-run first: `nixos-rebuild dry-build`, the package manager's `--dry-run`,
   or an explicit diff.
 - Before a bulk or production change, establish and test the rollback path on
