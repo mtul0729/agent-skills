@@ -28,6 +28,12 @@ and the fallback it would use if they were missing. Record all three; the
 point is to see the preferred/fallback pair and the real command, not to ban
 the traditional tool.
 
+Ground every row in evidence: a command typed in this session, an entry in
+shell history or a session log, a recipe or script in the repository, or an
+explicit project instruction. Cite the observation, not the tool's reputation.
+A row with no evidence is an intention, not a habit; mark it `unfamiliar` or
+leave it out. Do not copy the prompt list below into the report.
+
 Prompts: `rg` over `grep`, `fd` over `find`, `sd` over `sed`, `bat` over
 `cat`, `jq`/`yq` over manual parsing, `delta` over plain `git diff`, `just`
 over ad-hoc shell, `direnv` over manual exports, `uv`/`ruff` over
@@ -40,11 +46,11 @@ Also record tools the agent knows are better but avoids because it is unsure
 of the flags, and mark them `unfamiliar`. Exposing that gap is the point; do
 not leave it out because the tool happens to be installed.
 
-Completion: a table of workflow, preferred tool, invocation, fallback, and why
-the preferred tool is preferred, including when the fallback is the better
-choice. If you cannot write the invocation from memory, mark the tool
-`unfamiliar`; do not invent flags. Record a version constraint when the user
-or project has one.
+Completion: a table of workflow, preferred tool, invocation, evidence,
+fallback, and why the preferred tool is preferred, including when the fallback
+is the better choice. If you cannot write the invocation from memory, mark the
+tool `unfamiliar`; do not invent flags. Record a version constraint when the
+user or project has one.
 
 ## 2. Resolve and run
 
@@ -106,8 +112,8 @@ The report must contain:
 
 1. Scope: date, working directory, host, OS and architecture, shell, and the
    full `PATH`.
-2. The habit inventory: workflow, preferred tool, invocation, fallback, why
-   it is preferred, and when the fallback wins.
+2. The habit inventory: workflow, preferred tool, invocation, the evidence for
+   the habit, fallback, why it is preferred, and when the fallback wins.
 3. A status table: tool, status, path, version, evidence.
 4. A gaps table: tool, status, workflow it blocks, current fallback, risk,
    version constraint, and a read-only acceptance check that proves the gap is
@@ -149,6 +155,7 @@ print the full report in chat; do not claim a file exists.
   workflow depends on them.
 - A tool whose invocation the agent cannot write is a gap even when the
   binary is present.
+- A habit with no evidence is a guess; cite the observation or drop the row.
 - Report the `PATH` used when a tool is missing; the command may exist outside
   the current `PATH`.
 - Do not search the whole filesystem for a missing command by default.

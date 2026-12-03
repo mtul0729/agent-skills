@@ -10,9 +10,9 @@
 
 ## Habit inventory
 
-| Workflow | Preferred | Invocation | Fallback | Why preferred | When fallback wins |
-|---|---|---|---|---|---|
-| | | | | | |
+| Workflow | Preferred | Invocation | Evidence | Fallback | Why preferred | When fallback wins |
+|---|---|---|---|---|---|---|
+| | | | | | | |
 
 ## Status
 
