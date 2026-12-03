@@ -1,4 +1,4 @@
 interface:
   display_name: "Toolchain Check"
   short_description: "Audit the agent's habitual toolchain"
-  default_prompt: "Use $toolchain-check to inventory the tools this agent actually reaches for, including how it invokes them and what it falls back to, then check whether they resolve and run and report gaps without installing anything."
+  default_prompt: "Use $toolchain-check to inventory the tools this agent actually reaches for, including how it invokes them and what it falls back to, then check whether they resolve and run, write a Markdown report file at a stable path, and return that absolute path without installing anything."

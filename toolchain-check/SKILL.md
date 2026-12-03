@@ -1,6 +1,6 @@
 ---
 name: toolchain-check
-description: "Use at the start of a session in a new environment or on a new project: inventory the tools the agent actually reaches for, record how it invokes them and what it falls back to, check whether each resolves on PATH and runs, and report gaps so missing or unfamiliar tools do not cause a silent downgrade. Not for installing, configuring, or deciding where a tool should be declared."
+description: "Use at the start of a session in a new environment or on a new project: inventory the tools the agent actually reaches for, record how it invokes them and what it falls back to, check whether each resolves on PATH and runs, and write a Markdown report file that another agent can use to provision the gaps. Not for installing, configuring, or deciding where a tool should be declared."
 ---
 
 # Toolchain Check
@@ -13,8 +13,8 @@ binary is present but the agent never learned its invocation and keeps
 avoiding it.
 
 Run it at the start of a session on a new machine, before a new project, or
-when the agent adopts a new tool. This skill inspects; it does not install or
-configure anything.
+when the agent adopts a new tool. This skill inspects; its only write is the
+report file. It does not install or configure anything.
 
 ## 1. Inventory the habits
 
@@ -100,20 +100,45 @@ Only mark `wrong-version` when the user or project states a constraint. Do not
 guess one. `unfamiliar` is not a defect in the tool; it is a gap in the agent
 that the report must make visible.
 
-## 4. Report
+## 4. Report contents
 
-Present:
+The report must contain:
 
-1. The habit inventory: workflow, preferred tool, invocation, fallback, why
+1. Scope: date, working directory, host, OS and architecture, shell, and the
+   full `PATH`.
+2. The habit inventory: workflow, preferred tool, invocation, fallback, why
    it is preferred, and when the fallback wins.
-2. A status table: tool, status, path, version, evidence.
-3. Missing, broken, or unfamiliar tools, and the fallback the agent would
-   otherwise use.
-4. What was not checked, and why.
+3. A status table: tool, status, path, version, evidence.
+4. A gaps table: tool, status, workflow it blocks, current fallback, risk,
+   version constraint, and a read-only acceptance check that proves the gap is
+   closed.
+5. What was not checked, and why.
+6. A handoff note: the report records availability and gaps only; package
+   choice and provisioning method belong to the receiving agent and the owner.
 
 Do not include install commands, package recommendations, or configuration
 changes. The report is the deliverable; provisioning belongs to the owner.
 Write it so a human can see the silent substitution at a glance.
+
+## 5. Write the report file
+
+Write the report to the path the user names. If the user names no path, use:
+
+```text
+${XDG_STATE_HOME:-$HOME/.local/state}/toolchain-check/<slug>-<hash>.md
+```
+
+Use the working directory's basename for `<slug>` and a short hash of the
+absolute path for `<hash>`, trimming leading and trailing separators, so
+reports for different projects do not collide.
+
+Start from `assets/report-template.md`, fill every section, and remove the
+placeholders. Print the absolute report path in the chat. A chat summary alone
+is not the deliverable; the file is what the next agent reads.
+
+If the user explicitly asks for a chat-only answer, give the report in chat
+and still offer the file path. If the report cannot be written, say so and
+print the full report in chat; do not claim a file exists.
 
 ## Evidence rules
 
@@ -128,3 +153,5 @@ Write it so a human can see the silent substitution at a glance.
   the current `PATH`.
 - Do not search the whole filesystem for a missing command by default.
 - Do not mutate the environment to make a check pass.
+- Do not copy secrets, tokens, or credential files into the report. Use the
+  tool's masked auth output.

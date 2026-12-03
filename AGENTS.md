@@ -32,7 +32,7 @@ describes, not whether it matches a house style.
 - `instruction-triage/` — read a human instruction as evidence: split goal, constraints, means and status claims, verify the claims, and leave values to the human
 - `plan-backed-goal/` — turn a long intention into a plan-backed goal, expose boundaries and stop predicates, and run the plan without silent drift
 - `upstream-source/` — read an installed tool's upstream source at the version actually running, with a pinned commit and citable lines
-- `toolchain-check/` — inventory the agent's habitual tools and check whether they resolve and run, so new projects do not silently fall back to weaker tools
+- `toolchain-check/` — inventory the agent's habitual tools, check whether they resolve and run, and write a handoff report so new projects do not silently fall back to weaker tools
 
 Grouping is by topic, not by agent: a skill lives here because it belongs to a subject
 area (jujutsu, nix), never because it targets a particular client.

@@ -124,6 +124,8 @@ Use this skill before starting in a new environment or on a new project:
   and wrong-version tools
 - report the workflow, invocation, fallback, path, version, and exact failing
   command
+- write the report to a stable Markdown file and return its absolute path, so
+  a provisioning agent can consume it instead of scraping the chat
 - do not install, configure, or recommend packages
 
 ### System design
