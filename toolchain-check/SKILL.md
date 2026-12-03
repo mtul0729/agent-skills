@@ -32,9 +32,10 @@ baseline.
 The baseline must be explicit and reviewable. It is not "tools the agent
 commonly uses."
 
-- **NixOS** — `environment.systemPackages` in the flake, plus Home Manager
-  packages for user scope. The config is the source of truth; the running
-  system is a build output. Inspect both.
+- **NixOS** — `environment.systemPackages` in the flake, plus the declared
+  user-package mechanism if the system has one: Home Manager `home.packages`
+  or `users.users.<name>.packages`. The config is the source of truth; the
+  running system is a build output. Inspect both.
 - **Conventional Linux** — the repository's provisioning manifest, meta-package,
   Ansible/Puppet role, or package list. If none exists, propose one.
 - **macOS** — `Brewfile` or equivalent.
@@ -94,7 +95,8 @@ Prefer declarative and idempotent:
   on the next rebuild.
 - **Conventional Linux** — the provisioning manifest or package manager; honor
   version pins and lockfiles.
-- **User scope** — Home Manager or the user package manager.
+- **User scope** — Home Manager, a per-user package declaration, or the user
+  package manager.
 - **Temporary** — `nix shell`, `bunx`, `uvx`; do not persist.
 
 Privilege and safety:

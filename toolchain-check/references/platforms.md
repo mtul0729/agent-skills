@@ -8,7 +8,8 @@ Commands are defaults; a repository's documented task wins.
 ## NixOS
 
 - Declared system packages: `environment.systemPackages` in the flake.
-- Declared user packages: Home Manager `home.packages`.
+- Declared user packages: Home Manager `home.packages` when Home Manager is
+  used; otherwise `users.users.<name>.packages`.
 - Build without activating: `nixos-rebuild dry-build --flake ...`, or the
   repository's documented build task.
 - Activate: `nixos-rebuild switch --flake .#<host>`, or the repository's
