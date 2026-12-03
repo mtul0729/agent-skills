@@ -96,6 +96,20 @@ which Nix package provides it:
 - decide when a tool should move into NixOS or Home Manager configuration instead
 - avoid `nix-channel --update` workflows on this flakes + `nix-index-database` system
 
+### System provisioning
+
+#### `toolchain-check`
+
+Use this skill when provisioning or auditing system-level tools on a new
+machine, rebuilt host, or unfamiliar environment:
+
+- separate system, user, and project scopes before installing anything
+- read the declared baseline instead of starting from an implicit tool list
+- diff declared against installed: missing, wrong-version, broken, unmanaged
+- prefer declarative, idempotent mechanisms and dry-run before activation
+- establish and test the rollback path before a bulk or production change
+- verify the running system and services, not just the install command
+
 ### System design
 
 #### `sync-debt`

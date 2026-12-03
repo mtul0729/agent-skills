@@ -30,6 +30,7 @@ describes, not whether it matches a house style.
 - `instruction-triage/` — read a human instruction as evidence: split goal, constraints, means and status claims, verify the claims, and leave values to the human
 - `plan-backed-goal/` — turn a long intention into a plan-backed goal, expose boundaries and stop predicates, and run the plan without silent drift
 - `upstream-source/` — read an installed tool's upstream source at the version actually running, with a pinned commit and citable lines
+- `toolchain-check/` — provision and verify system-level tools against an explicit baseline, with scope, dry-run, rollback, and verification
 
 Grouping is by topic, not by agent: a skill lives here because it belongs to a subject
 area (jujutsu, nix), never because it targets a particular client.
@@ -39,9 +40,9 @@ the manual for a single tool belongs in that tool's repository, where a renamed 
 skill edit land in the same commit — `cosmic-desktop-ops` lives in `cosmic-desktop-mcp` for
 exactly that reason. What belongs here is knowledge that outlives any one binary.
 
-Each skill is a directory holding `SKILL.md` plus optional `agents/`, `references/`, and
-`scripts/` subdirectories. The `description` in front matter is what agents match on — keep
-it accurate and trigger-oriented.
+Each skill is a directory named after it and holding `SKILL.md`. The
+`description` in front matter is what agents match on — keep it accurate and
+trigger-oriented.
 
 Write skills in **English**. They are read by models that reason in English and are
 shared publicly; mixing languages inside one file costs tokens and invites drift.

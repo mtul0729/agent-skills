@@ -1,0 +1,4 @@
+interface:
+  display_name: "Toolchain Check"
+  short_description: "Provision and verify system-level tools"
+  default_prompt: "Use $toolchain-check to compare this system's declared tool baseline with what is installed, and produce an idempotent install-and-verify plan."
