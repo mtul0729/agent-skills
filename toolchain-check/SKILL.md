@@ -134,15 +134,22 @@ Write the report to the path the user names. If the user names no path, use:
 ${XDG_STATE_HOME:-$HOME/.local/state}/toolchain-check/<slug>-<hash>.md
 ```
 
-Use the working directory's basename for `<slug>`. For `<hash>`, take the
-first 8 hex characters of `sha256` over the physical absolute path, with no
-trailing newline and no trailing slash:
+Use the project root for both `<slug>` and `<hash>`. The project root is the
+Git top level when the directory is inside a work tree, otherwise the physical
+working directory. Derive both parts from the same root:
 
 ```bash
-printf '%s' "$(pwd -P)" | sha256sum | cut -c1-8
+root=$(git rev-parse --show-toplevel 2>/dev/null || pwd -P)
+slug=$(basename "$root" | tr 'A-Z' 'a-z' \
+  | sed 's/[^a-z0-9._-]/-/g; s/--*/-/g; s/^-//; s/-$//')
+[ -n "$slug" ] || slug=root
+hash=$(printf '%s' "$root" | sha256sum | cut -c1-8)
 ```
 
-Do not substitute another algorithm or length; two runs on the same project
+The slug is lowercased, every character outside `[a-z0-9._-]` becomes `-`,
+and repeated or edge `-` are trimmed. The hash is the first 8 hex characters
+of `sha256` over the root, with no trailing newline or slash. Do not
+substitute another algorithm, length, or root; two runs on the same project
 must produce the same filename. Existing reports keep the names they were
 written with.
 
