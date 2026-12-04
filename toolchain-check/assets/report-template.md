@@ -7,12 +7,29 @@
 - Shell:
 - PATH:
 - Report path:
+- Sessions sampled:
+- Session window:
 
-## Habit inventory
+## Agent habits
 
 | Workflow | Preferred | Invocation | Evidence | Fallback | Why preferred | When fallback wins |
 |---|---|---|---|---|---|---|
 | | | | | | | |
+
+## Project requirements
+
+| Tool | Required by | Workflow | Version constraint |
+|---|---|---|---|
+| | | | |
+
+## Owner context (optional)
+
+Only fill this section when the user asks about their own tools or workflows.
+It is not evidence of an agent habit.
+
+| Tool | Evidence | Note |
+|---|---|---|
+| | | |
 
 ## Status
 

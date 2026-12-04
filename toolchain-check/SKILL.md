@@ -28,11 +28,58 @@ and the fallback it would use if they were missing. Record all three; the
 point is to see the preferred/fallback pair and the real command, not to ban
 the traditional tool.
 
-Ground every row in evidence: a command typed in this session, an entry in
-shell history or a session log, a recipe or script in the repository, or an
-explicit project instruction. Cite the observation, not the tool's reputation.
-A row with no evidence is an intention, not a habit; mark it `unfamiliar` or
-leave it out. Do not copy the prompt list below into the report.
+Ground every row in agent execution evidence: a shell call in this session or
+in the agent's own session logs. The owner's interactive shell history
+(`fish_history`, `.bash_history`, `.zsh_history`) is not agent evidence: it
+records what the human typed, and an agent's shell calls do not enter it. Use
+it only in the optional Owner context section.
+
+Primary sources:
+
+- `magpie sessions --json --limit 40` lists recent sessions across agents.
+- `magpie sessions show <agent>:<id> --json --max-chars 100000` exposes
+  `transcript.parts`; a `tool_use` part with a shell tool name is a command
+  the agent actually ran.
+- If magpie is unavailable, read the client's own session directory. If
+  neither is available, say so and fall back to this session's calls plus an
+  explicit self-report, labeled `self-report`.
+
+`scripts/agent-habits.sh` extracts the calls in batch:
+
+```bash
+scripts/agent-habits.sh --days 30 --limit 40
+scripts/agent-habits.sh --days 30 --limit 40 --failures
+```
+
+It counts a heuristic first command per shell call and prints the sessions
+that used it. The count is a candidate generator, not proof: open the cited
+session before calling a row a habit. The script filters shell scaffolding
+(`cd`, `printf`, `echo`, loops), but quoted separators and heredocs can still
+fool it.
+
+Failed attempts are stronger gap evidence than frequency:
+
+```bash
+magpie sessions search "command not found" --days 30 --limit 20
+magpie sessions search "exit code 127" --days 30 --limit 20
+```
+
+A single use is a candidate; repeated use across sessions is a habit. Keep a
+one-off only when the workflow is clearly recurring. A row with no
+agent-execution evidence is an intention, not a habit; mark it `unfamiliar` or
+leave it out.
+
+### Evidence classes
+
+- **Agent execution** — a shell call in an agent session log, or a call in
+  this session. Only this class can establish a habit.
+- **Project requirement** — `AGENTS.md`, a Justfile, a flake, a script, or a
+  user instruction that names a tool. Record it separately; it is a
+  constraint, not a habit.
+- **Owner context** — the human's shell history or a statement about what
+  they use. Record it only in the optional Owner context section.
+
+Do not merge the three into one table.
 
 Prompts: `rg` over `grep`, `fd` over `find`, `sd` over `sed`, `bat` over
 `cat`, `jq`/`yq` over manual parsing, `delta` over plain `git diff`, `just`
@@ -40,17 +87,21 @@ over ad-hoc shell, `direnv` over manual exports, `uv`/`ruff` over
 `pip`/`venv`, `bun`/`biome` over `npm`/`eslint`, `shellcheck`/`shfmt` over
 none, `nixfmt` over none, `gh` over browser/`curl` for GitHub issues, pull
 requests, and API calls (`glab` for GitLab). These are memory joggers, not
-requirements. Keep the ones you actually use and add the rest.
+requirements. Use them only to name a workflow you already have execution
+evidence for; they are not the candidate set.
 
 Also record tools the agent knows are better but avoids because it is unsure
 of the flags, and mark them `unfamiliar`. Exposing that gap is the point; do
-not leave it out because the tool happens to be installed.
+not leave it out because the tool happens to be installed. A tool the agent
+names but has never run is a self-report, not an execution habit; label it.
 
 Completion: a table of workflow, preferred tool, invocation, evidence,
 fallback, and why the preferred tool is preferred, including when the fallback
-is the better choice. If you cannot write the invocation from memory, mark the
-tool `unfamiliar`; do not invent flags. Record a version constraint when the
-user or project has one.
+is the better choice. Evidence cites an agent session (`codex:<id>`,
+`claude:<id>`, or "this session"), not a frequency in the owner's history. If
+you cannot write the invocation from memory, mark the tool `unfamiliar`; do
+not invent flags. Record a version constraint when the user or project has
+one.
 
 ## 2. Resolve and run
 
@@ -76,8 +127,12 @@ printf '%s\n' rg fd bat jq sd just direnv uv bun | scripts/probe.sh --markdown
 ```
 
 It reports `ok`, `no-version`, `missing`, `broken`, `timeout`, and
-`shell-only`. It cannot detect `unfamiliar` or `unauthenticated`; check those
-yourself. It does not decide requirements or version constraints.
+`shell-only`. It cannot detect `unfamiliar`, `unauthenticated`, or
+`disabled-by-policy`; check those yourself. A non-zero exit is `broken` only
+when the failure is unexpected. If the host intentionally disables a command
+(for example an `npm` wrapper that tells the agent to use `bun`), report
+`disabled-by-policy` and cite the policy source. It does not decide
+requirements or version constraints.
 
 The input file may carry the habit as a comment; the script ignores it:
 
@@ -94,6 +149,7 @@ just    # project commands
 | `ok` | resolves and runs |
 | `missing` | no executable found on `PATH` |
 | `broken` | resolves but exits non-zero |
+| `disabled-by-policy` | resolves but is intentionally blocked by the host or project; cite the policy |
 | `timeout` | does not finish a version check |
 | `no-version` | runs but prints no version |
 | `shell-only` | alias, function, or builtin, not an executable |
@@ -106,20 +162,32 @@ Only mark `wrong-version` when the user or project states a constraint. Do not
 guess one. `unfamiliar` is not a defect in the tool; it is a gap in the agent
 that the report must make visible.
 
+Use `broken` only for an unexpected failure. When the host deliberately
+disables a command, `disabled-by-policy` keeps the report from sending a
+provisioning agent to "fix" a working policy.
+
 ## 4. Report contents
 
 The report must contain:
 
 1. Scope: date, working directory, host, OS and architecture, shell, and the
-   full `PATH`.
-2. The habit inventory: workflow, preferred tool, invocation, the evidence for
-   the habit, fallback, why it is preferred, and when the fallback wins.
-3. A status table: tool, status, path, version, evidence.
-4. A gaps table: tool, status, workflow it blocks, current fallback, risk,
+   full `PATH`, plus the session sample used for habits (agents, date range,
+   and number of sessions).
+2. Agent habits: workflow, preferred tool, invocation, the session evidence
+   for the habit, fallback, why it is preferred, and when the fallback wins.
+3. Project requirements: tool, the file or instruction that requires it, the
+   workflow it serves, and any version constraint. This is a constraint, not
+   a habit.
+4. Owner context, only when the user asks for it: the human's tools and
+   workflows, with the source. Keep it separate from agent habits.
+5. A status table: tool, status, path, version, evidence. Include only tools
+   from agent habits, project requirements, or failed attempts. Do not list
+   every candidate from the prompt list.
+6. A gaps table: tool, status, workflow it blocks, current fallback, risk,
    version constraint, and a read-only acceptance check that proves the gap is
    closed.
-5. What was not checked, and why.
-6. A handoff note: the report records availability and gaps only; package
+7. What was not checked, and why.
+8. A handoff note: the report records availability and gaps only; package
    choice and provisioning method belong to the receiving agent and the owner.
 
 Do not include install commands, package recommendations, or configuration
@@ -170,7 +238,13 @@ print the full report in chat; do not claim a file exists.
   workflow depends on them.
 - A tool whose invocation the agent cannot write is a gap even when the
   binary is present.
-- A habit with no evidence is a guess; cite the observation or drop the row.
+- The owner's interactive shell history is not evidence of an agent habit.
+  Cite an agent session, this session, or an explicit project requirement.
+- A failed attempt (`command not found`, exit 127) is stronger gap evidence
+  than a frequency count. Search for it before concluding the toolchain is
+  complete.
+- A habit with no agent-execution evidence is a guess; label it `self-report`
+  or drop the row.
 - Report the `PATH` used when a tool is missing; the command may exist outside
   the current `PATH`.
 - Do not search the whole filesystem for a missing command by default.
