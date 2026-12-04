@@ -16,6 +16,22 @@ Run it at the start of a session on a new machine, before a new project, or
 when the agent adopts a new tool. This skill inspects; its only write is the
 report file. It does not install or configure anything.
 
+## Dependencies
+
+- **`magpie` CLI** (<https://usemagpie.ai>) — optional. The batch inventory
+  calls `magpie sessions`, `magpie sessions show`, and `magpie sessions
+  search`, and needs a build whose `sessions` command supports `--json`. The
+  `magpie-sessions` skill is not required; this skill calls the CLI directly.
+- **Shell utilities** — `scripts/agent-habits.sh` needs `bash`, `jq`, `awk`,
+  `sort`, and `mktemp`. `scripts/probe.sh` needs `bash` and coreutils, and
+  uses `timeout` when it is present.
+- The scripts make no network requests and need no credentials or elevated
+  privileges. Probing a tool can still require its own auth check.
+
+Without magpie the skill still runs: read the client's session directory, or
+use this session plus an explicit `self-report` (step 1). Say in Scope which
+source was used.
+
 ## 1. Inventory the habits
 
 The source is the agent's own behavior, not a generic "standard tools" list
@@ -54,8 +70,8 @@ scripts/agent-habits.sh --days 30 --limit 40 --failures
 It counts a heuristic first command per shell call and prints the sessions
 that used it. The count is a candidate generator, not proof: open the cited
 session before calling a row a habit. The script filters shell scaffolding
-(`cd`, `printf`, `echo`, loops), but quoted separators and heredocs can still
-fool it.
+(`cd`, `printf`, `echo`, loops) and quoted separators, but command
+substitution, pipelines, and heredocs can still fool it.
 
 Failed attempts are stronger gap evidence than frequency:
 
