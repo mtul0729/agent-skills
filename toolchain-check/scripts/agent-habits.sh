@@ -74,7 +74,8 @@ sessions=$(magpie sessions "${session_args[@]}" 2>/dev/null) || {
   exit 1
 }
 
-cutoff=$(date -u -d "$days days ago" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || true)
+cutoff=$(jq -rn --argjson days "$days" \
+  'now - ($days * 86400) | strftime("%Y-%m-%dT%H:%M:%SZ")')
 
 ids=$(jq -r --arg agent "$agent" --arg cutoff "$cutoff" '
   .[]
@@ -149,9 +150,33 @@ function strip_wrappers(s,    p) {
   return trim(s)
 }
 
+function split_unquoted(s, out,    i, n, c, q, start) {
+  n = 0
+  q = ""
+  start = 1
+  for (i = 1; i <= length(s); i++) {
+    c = substr(s, i, 1)
+    if (q == "") {
+      if (c == "\\") { i++; continue }
+      if (c == "\047" || c == "\"") { q = c; continue }
+      if (c == ";" || c == "&" || (c == "|" && substr(s, i + 1, 1) ~ /[|&]/)) {
+        out[++n] = substr(s, start, i - start)
+        while (i < length(s) && substr(s, i + 1, 1) ~ /[;&|]/) i++
+        start = i + 1
+      }
+    } else if (c == "\\" && q == "\"") {
+      i++
+    } else if (c == q) {
+      q = ""
+    }
+  }
+  out[++n] = substr(s, start)
+  return n
+}
+
 function first_command(s,    n, parts, i, seg, tok) {
   sub(/\n.*/, "", s)
-  n = split(s, parts, /[;&]+|\|\|/)
+  n = split_unquoted(s, parts)
   for (i = 1; i <= n; i++) {
     seg = strip_wrappers(trim(parts[i]))
     sub(/^[({!]+[ \t]*/, "", seg)
