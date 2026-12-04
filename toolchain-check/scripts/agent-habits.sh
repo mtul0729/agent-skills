@@ -238,6 +238,15 @@ if ((failures)); then
     magpie sessions search "$signal" --days "$days" --limit "$limit" --json 2>/dev/null \
       | jq -r --arg signal "$signal" '
           .hits[]
+          | select(
+              if $signal == "command not found" then
+                ((.hit.before + .hit.match + .hit.after)
+                  | test("(^|\\n)[^\\n]*(bash|sh|zsh|fish|dash|ksh): ((line [0-9]+: )?[^\\n]*: )?command not found"))
+              else
+                ((.hit.before + .hit.match + .hit.after)
+                  | test("(^|\\n)(Process exited with code 127|exit status 127)"))
+              end
+            )
           | [ $signal,
               (.session.agent + ":" + .session.id),
               .session.cwd,

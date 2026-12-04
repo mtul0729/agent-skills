@@ -80,6 +80,10 @@ magpie sessions search "command not found" --days 30 --limit 20
 magpie sessions search "exit code 127" --days 30 --limit 20
 ```
 
+The script keeps only hits shaped like a shell diagnostic, because the raw
+text search also matches quoted documentation and narration. Open the cited
+session before treating a hit as a gap.
+
 A single use is a candidate; repeated use across sessions is a habit. Keep a
 one-off only when the workflow is clearly recurring. A row with no
 agent-execution evidence is an intention, not a habit; mark it `unfamiliar` or
