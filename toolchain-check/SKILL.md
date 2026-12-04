@@ -134,9 +134,17 @@ Write the report to the path the user names. If the user names no path, use:
 ${XDG_STATE_HOME:-$HOME/.local/state}/toolchain-check/<slug>-<hash>.md
 ```
 
-Use the working directory's basename for `<slug>` and a short hash of the
-absolute path for `<hash>`, trimming leading and trailing separators, so
-reports for different projects do not collide.
+Use the working directory's basename for `<slug>`. For `<hash>`, take the
+first 8 hex characters of `sha256` over the physical absolute path, with no
+trailing newline and no trailing slash:
+
+```bash
+printf '%s' "$(pwd -P)" | sha256sum | cut -c1-8
+```
+
+Do not substitute another algorithm or length; two runs on the same project
+must produce the same filename. Existing reports keep the names they were
+written with.
 
 Start from `assets/report-template.md`, fill every section, and remove the
 placeholders. Print the absolute report path in the chat. A chat summary alone
