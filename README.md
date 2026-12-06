@@ -183,6 +183,21 @@ cannot resume cheaply:
 - keep task state small and high-churn, and link evidence instead of copying it
 - do not add a CLI, hook, or daemon to enforce state
 
+### Work queue
+
+#### `work-queue`
+
+Use this skill when a repository with no forge needs a backlog that survives
+across sessions:
+
+- keep one Markdown file per item, numbered in priority order
+- hold three front-matter fields: `id`, `status`, and `updated`
+- append to the log instead of rewriting it
+- add a claim directory only when two sessions drain at once
+- let only the owner, or work the owner named, create items
+- stop when the queue is empty instead of inventing work
+- do not add a runner, daemon, database, or CLI
+
 ### Source reading
 
 #### `upstream-source`
@@ -219,6 +234,8 @@ Use this skill when a question depends on how an installed tool actually behaves
   long plan starts drifting, stalling, or losing its decisions.
 - Use `repo-state-audit` when sessions keep rediscovering context, or when a
   repository has no durable task or handoff state.
+- Use `work-queue` when a private or local-only repository needs a backlog
+  agents can pick up, and there is no issue tracker to point at.
 - Use `upstream-source` before answering from docs or binary strings when the
   exact installed version matters.
 

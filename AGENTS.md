@@ -51,6 +51,7 @@ describes, not whether it matches a house style.
 - `instruction-triage/` — read a human instruction as evidence: split goal, constraints, means and status claims, verify the claims, and leave values to the human
 - `plan-backed-goal/` — turn a long intention into a plan-backed goal, expose boundaries and stop predicates, and run the plan without silent drift
 - `repo-state-audit/` — audit how a repo externalizes agent state and write a report plus a minimal plan for approval
+- `work-queue/` — run an offline file-backed backlog in a repo with no forge: one file per item, owner-curated, no runner
 - `upstream-source/` — read an installed tool's upstream source at the version actually running, with a pinned commit and citable lines
 - `toolchain-check/` — inventory the agent's habitual tools, check whether they resolve and run, and write a handoff report so new projects do not silently fall back to weaker tools
 
