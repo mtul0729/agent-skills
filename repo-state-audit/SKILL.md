@@ -21,14 +21,28 @@ user approves them item by item. Apply approved items in a later turn.
 | Kind | Question it answers | Typical home | Churn |
 | --- | --- | --- | --- |
 | Contract | What must every agent do here? | `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` | Low |
-| Environment | How do I reproduce and verify the repo? | `flake.nix`, `package.json`, `Makefile`, `.agents/setup` | Medium |
-| Task | Where does the current work stand? | `.agents/state.md`, an issue, a plan | High |
+| Environment | How do I reproduce and verify the repo? | `flake.nix`, `package.json`, `Makefile`, `.agents/setup`, `.agents/resume` | Medium |
+| Task | Where does the current work stand? | an issue, a plan, one untracked scratch file | High |
 | Handoff | What does the next session need at a context boundary? | `docs/handoff/`, a temporary handoff file | Episodic |
 | Evidence | What proves a claim, and what was decided? | tests, CI, ADRs, `LESSONS.md` | Append-only |
 
 Most state failures are category errors: a task log inside `AGENTS.md`, a rule
 inside a handoff, a handoff copied into a plan. The reader and update trigger
 differ, so one copy goes stale.
+
+A contract file is a router, not a store: one short section per topic, each
+pointing at the artifact that holds the detail. A client-specific entry file
+imports it (`CLAUDE.md` containing `@AGENTS.md`) instead of restating it.
+
+`.agents/` (plural) is where executable environment hooks live, not where state
+goes. The magpie repository keeps `.agents/setup` to rebuild the toolchain and
+`.agents/resume` to confirm it survived the wake, and no task or handoff file
+there. `.agent/` (singular) has no such convention behind it; if a repository
+has one, read what it holds and treat it as a found path, not a default.
+
+An append-only ledger needs a promotion rule and a reviewed-through commit, or
+it becomes sediment. Promote a lesson that recurs into the standards doc and
+leave the entry behind as evidence.
 
 ## Audit
 

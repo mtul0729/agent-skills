@@ -7,7 +7,9 @@ directory when the repository already has one.
 
 ```text
 AGENTS.md                     contract and resume pointer
-.agents/state.md              current task state, ignored by git by default
+.agents/setup                 rebuild the environment (optional)
+.agents/resume                verify it on wake (optional)
+.agents/state.md              local task scratch, ignored by git (optional)
 docs/handoff/YYYY-MM-DD-slug.md   durable handoffs, tracked only when useful
 ```
 
@@ -15,6 +17,12 @@ The state file is local scratch until the work is shared. If the team needs the
 same task state, commit it deliberately and remove local paths first. Handoffs
 are tracked only when they carry decisions that outlive the session; otherwise
 write them to the OS temporary directory.
+
+`.agents/` holds executable environment hooks, not prose state. Magpie's
+`.agents/setup` installs the toolchain idempotently and its `.agents/resume`
+fails loudly when a wake lost it; neither file carries task status. Putting task
+or handoff files in that directory couples an episodic write to a directory
+whose reader is a machine.
 
 For a repository with no agent instructions at all, the contract file is
 `AGENTS.md`. Do not create both `AGENTS.md` and `CLAUDE.md` with the same
@@ -45,9 +53,16 @@ Avoid pointers that only name a directory ("see docs for details"), pointers
 that duplicate the state file's content, and pointers to files that do not
 exist.
 
+The whole file follows the same rule. Magpie's `AGENTS.md` is a router: one
+short section per topic, each pointing at the page that holds the detail, and
+its `CLAUDE.md` is two import lines (`@AGENTS.md`, `@LESSONS.md`) rather than a
+second copy. Import the contract; do not restate it.
+
 ## Task state
 
-The task file answers the resume questions and nothing else:
+Any single path works: an issue, a plan, a tracked `docs/status.md` when humans
+read it, or an untracked `.agents/state.md` for local scratch. The file answers
+the resume questions and nothing else:
 
 - What is the goal, as an observable end state, and what test says it is done?
 - What is done, with artifact paths?
@@ -108,6 +123,13 @@ Evidence belongs next to the claim it supports:
 Do not create a separate evidence file when a test name or commit already
 carries the proof. A "done" line without a command, path, or commit is a claim,
 not evidence.
+
+A lesson ledger is append-only only in its entries, not in its rules. Magpie's
+`LESSONS.md` opens with `<!-- reviewed-through: <commit> (<date>) -->`, records
+each lesson as rule, why, and evidence, counts the days a review saw it again,
+and moves a lesson seen on three or more days into `docs/code-standards.md`.
+Without the marker nobody knows what was reviewed; without the promotion rule
+the ledger only grows.
 
 ## Migration order
 

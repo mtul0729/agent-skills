@@ -12,8 +12,8 @@ exist.
 | Kind | Candidate files |
 | --- | --- |
 | Contract | `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `.cursor/rules`, `docs/standards*` |
-| Environment | `flake.nix`, `shell.nix`, `package.json`, `Makefile`, `justfile`, `Taskfile*`, `.agents/setup`, `scripts/bootstrap*`, CI workflows |
-| Task | `.agent/`, `.agents/`, `docs/plans/`, `docs/status*`, `TODO*`, issue templates |
+| Environment | `flake.nix`, `shell.nix`, `package.json`, `Makefile`, `justfile`, `Taskfile*`, `.agents/setup`, `.agents/resume`, `scripts/bootstrap*`, CI workflows |
+| Task | `docs/plans/`, `docs/status*`, `TODO*`, issue templates, `.agents/state.md`, `.agent/` (read before classifying) |
 | Handoff | `docs/handoff/`, `handoff*`, `HANDOFF*`, references to temporary handoff files |
 | Evidence | `LESSONS.md`, `docs/adr/`, `docs/decisions/`, test reports, verification sections of plans |
 
@@ -53,6 +53,14 @@ Also check pointer integrity:
 - Is the same fact stated in more than one place with different values?
 - Is any state file older than the last commit that changed the work?
 
+For an append-only ledger such as `LESSONS.md`, also check:
+
+- Does the header pin a commit and date (`reviewed-through`), and is that marker
+  behind the commits it claims to cover?
+- Does each entry carry evidence, and a recurrence marker (count, date, or link)?
+- Has an entry passed the repository's promotion threshold without moving into
+  the standards or contract file?
+
 ## Failure catalog
 
 | Failure | Symptom | Evidence to look for | Direction |
@@ -68,6 +76,7 @@ Also check pointer integrity:
 | Orphan template | A template exists but nothing reads or updates it | Empty `handoff/` or state template with no pointer | Add a reader and trigger, or delete it |
 | Write-only state | The agent updates a file but never reads it on resume | State file is current but absent from the resume path | Put the read pointer before the update instruction |
 | Automation before discipline | A hook or daemon enforces a process nobody follows | Tooling exists; state is still absent or stale | Remove the automation from the plan; fix the manual loop first |
+| Unpromoted ledger | The lesson file grows; no rule reaches the contract | The same lesson appears repeatedly in `LESSONS.md` while the standards doc is unchanged | Promote on the stated threshold; keep the ledger entry as evidence |
 
 ## Severity
 
