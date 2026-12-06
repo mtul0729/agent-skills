@@ -1,0 +1,4 @@
+interface:
+  display_name: "Work Queue"
+  short_description: "Set up a file-backed work queue without a forge"
+  default_prompt: "Use $work-queue to set up or drain a file-backed work queue in this repository: one Markdown item per unit of work, three front-matter fields, an append-only log, and a pointer in AGENTS.md."
