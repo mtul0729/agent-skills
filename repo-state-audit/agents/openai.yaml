@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repo State Audit"
+  short_description: "Audit agent state and plan a minimal fix"
+  default_prompt: "Use $repo-state-audit to audit this repository's agent state, trace a fresh resume, and write a report plus an itemized improvement plan outside the repository. Stop for approval before changing any file."

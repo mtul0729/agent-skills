@@ -169,6 +169,20 @@ Use this skill when a long intention needs to become a goal and a plan:
 - run task cards with fresh evidence, a deviation ledger, and a revision protocol
 - keep the working set bounded so long plans do not collapse into context thrash
 
+### Repository state
+
+#### `repo-state-audit`
+
+Use this skill when a repository's agent state has drifted or a fresh session
+cannot resume cheaply:
+
+- audit contract, environment, task, handoff, and evidence state as separate kinds
+- trace a fresh resume through `AGENTS.md` and record the first dead end
+- write a report and a minimal, itemized plan outside the repository
+- stop for approval, then apply only the approved items
+- keep task state small and high-churn, and link evidence instead of copying it
+- do not add a CLI, hook, or daemon to enforce state
+
 ### Source reading
 
 #### `upstream-source`
@@ -203,6 +217,8 @@ Use this skill when a question depends on how an installed tool actually behaves
   user's premise may be stale, or when review feedback is ambiguous.
 - Use `plan-backed-goal` before setting a goal for multi-phase work, or when a
   long plan starts drifting, stalling, or losing its decisions.
+- Use `repo-state-audit` when sessions keep rediscovering context, or when a
+  repository has no durable task or handoff state.
 - Use `upstream-source` before answering from docs or binary strings when the
   exact installed version matters.
 
