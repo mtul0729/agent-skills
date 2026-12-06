@@ -27,8 +27,15 @@ Three questions, in this order:
 | Tracked by git? | Tracked in a private repo | Items carry local paths or secrets: ignore the directory |
 | Is there already a home? | `work/` | The repo has `docs/plans/`, `.scratch/`, or `TODO.md`: put items there |
 
-One queue per repository. Two queues are two truths, and the next agent will
-read the wrong one.
+One **backlog** per repository: one place where new work is recorded. Two
+backlogs are two truths, and the next agent will read the wrong one.
+
+That rule is about wanted work, not about files. An agent draining an item
+records its progress in that item's `## Log`; at a context boundary it writes a
+handoff for the next session; an investigation may leave a scratch file. None of
+those is a backlog — the log describes one item, the handoff describes where a
+session stopped, scratch is deleted or folded back into the two. What must not
+exist is a second list of work to do.
 
 ## 2. Create
 
@@ -101,6 +108,13 @@ rg -l '^status: open' work/*.md | sort | head -1
 If two consecutive log lines name the same next step with no new evidence, the
 item is `blocked`, not in progress. Record the blocker and ask.
 
+Your own state does not live in new files of its own design. While you hold an
+item, progress belongs in its log. Between items, or before a context boundary,
+write one handoff and point the next session at it; do not restate the queue
+there. Scratch notes for an investigation are allowed, but they are scratch:
+delete them, or move what the next session needs into the item's log and the
+handoff.
+
 ## 5. Who adds work
 
 The owner, or an agent acting on an instruction that names the work. That is the
@@ -147,6 +161,7 @@ like work in progress.
 | Every item is open, nothing closes | No `Done when` | Rewrite the item or delete it |
 | Work continues with an empty queue | No stop rule in the contract | Add "say so instead of inventing work" |
 | The queue fills with speculative work | Agents added items on their own | Only the owner adds; an agent may propose one line in its reply |
+| A second list of tasks appears | An agent externalized its own state | Decide which it is: state goes in the item log or a handoff, work goes in the one backlog |
 | `owner` and `.claims` disagree | Two records of one lease | Keep the directory only |
 | The queue vanishes after `git clean` | Untracked without a reason | Track it, or accept it is scratch |
 | Items carry home paths or tokens | Copied from a session | Rewrite, and rotate anything exposed |
