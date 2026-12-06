@@ -157,6 +157,9 @@ commit.
   outside the target repository.
 - Put high-churn task state in one small file, updated after each verified
   slice. Put stable rules in the contract file. Link evidence; do not copy it.
+- When the repository already has a work queue, that file is the `## Log` of the
+  item in hand. Do not add a parallel status file; the handoff is a separate
+  artifact for the next session.
 - Keep state that contains secrets, absolute local paths, or private URLs out of
   tracked files.
 - Redact secrets, tokens, and private URLs in the report; cite the file and line,
